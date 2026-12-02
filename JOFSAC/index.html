@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="theme-color" content="#761015">
+  <title>JOFSAC | Gestión y seguimiento de cobranzas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <div class="login-brand">
+      <div class="brand-mark">J</div><div class="brand-name">JOFSAC</div><div class="brand-line"></div>
+      <h1>Gestión y seguimiento de cobranzas</h1>
+      <p>Centraliza clientes, documentos, pagos y actividades de cobranza en una sola plataforma.</p>
+      <div class="benefits">
+        <div><span>✓</span> Control de facturas, boletas y notas de pedido</div>
+        <div><span>✓</span> Alertas de vencimiento y seguimiento</div>
+        <div><span>✓</span> Control de pagos, compromisos y reportes</div>
+      </div>
+      <small>Prototipo funcional académico · Datos de demostración</small>
+    </div>
+    <div class="login-panel-wrap">
+      <form id="loginForm" class="login-panel">
+        <div class="brand-mark small">J</div>
+        <h2>Iniciar sesión</h2>
+        <p class="muted">Ingresa tus credenciales para acceder al sistema.</p>
+        <label for="loginEmail">Usuario</label><input id="loginEmail" type="email" autocomplete="username" value="admin@jofsac.com" required>
+        <label for="loginPassword">Contraseña</label><input id="loginPassword" type="password" autocomplete="current-password" value="" required>
+        <div class="login-options"><label class="check-label"><input id="rememberMe" type="checkbox" checked> Recordarme</label><a href="#" id="forgotPassword">¿Olvidaste tu contraseña?</a></div>
+        <button class="btn btn-primary full" type="submit">Ingresar al sistema</button>
+        <div id="loginError" class="login-error" role="alert"></div>
+        <div class="login-note">Acceso restringido al personal autorizado</div>
+        <div class="demo-credentials">
+          <b>Cuentas de demostración</b>
+          <button type="button" class="demo-account" data-demo="admin">Administrador</button>
+          <button type="button" class="demo-account" data-demo="collector">Responsable de cobranzas</button>
+          <button type="button" class="demo-account" data-demo="manager">Jefatura</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><div class="brand-mark">J</div><div><strong>JOFSAC</strong><small>GESTIÓN DE COBRANZAS</small></div></div>
+      <div class="nav-caption">MENÚ PRINCIPAL</div><nav id="mainNav" class="main-nav"></nav>
+      <div class="sidebar-bottom"><div class="sidebar-divider"></div><div class="sidebar-footer"><b>JOFSAC</b><span>Prototipo local · Datos simulados</span></div><button id="logoutBtn" class="logout-btn">↪ Cerrar sesión</button></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button id="mobileMenu" class="mobile-menu" aria-label="Abrir menú">☰</button>
+        <div class="global-search"><span>⌕</span><input id="globalSearch" placeholder="Buscar cliente, documento o identificación…" autocomplete="off"></div>
+        <div class="prototype-badge"><span></span> PROTOTIPO · DATOS LOCALES</div>
+        <button id="notificationButton" class="notification-button" type="button" aria-label="Notificaciones" title="Centro de notificaciones">🔔<span id="notificationCount" class="notification-count hidden">0</span></button>
+        <div class="profile"><div class="avatar" id="profileAvatar">A</div><div><b id="profileName">Administrador</b><small id="profileRole">Administrador</small></div></div>
+      </header>
+      <section id="pageContent" class="page-content"></section>
+    </main>
+  </div>
+
+  <div id="modalRoot"></div><div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
